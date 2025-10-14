@@ -8,6 +8,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### In Progress
+- **TASK-002**: Remove Vultr SSH Dependency 🔄
+  - Started: 2025-10-14 16:30 UTC
+  - Progress: Core implementation complete (2.5h / 4.5h estimate)
+  - Status: Testing blocked by TypeScript compilation errors
+  - Completed:
+    - ✅ Added CloudKeyMetadata interface for multi-cloud support
+    - ✅ Updated StoredSSHKey with cloudMetadata field
+    - ✅ Implemented listAllKeys() with pagination/filtering
+    - ✅ Implemented getKeyByServiceName() for service lookup
+    - ✅ Implemented getKeysByProvider() for provider filtering
+    - ✅ Updated routes with provider-agnostic endpoints
+    - ✅ Added GET /api/v2/ssh-keys (paginated, filterable)
+    - ✅ Added GET /api/v2/ssh-keys/service/:serviceName
+    - ✅ Added GET /api/v2/ssh-keys/provider/:provider
+    - ✅ Updated POST /api/v2/ssh-keys/generate-for-service with cloudMetadata
+  - Remaining:
+    - ❌ Fix existing TypeScript errors in mech-compute (11 errors)
+    - ❌ Rebuild mech-compute service
+    - ❌ Test new endpoints (estimated 1h)
+    - ❌ Update deployment services to use cloudMetadata
+  - Blocker: TS errors in wildcard-bootstrap, yaml-template-loader, validators
+
 ### Completed Today
 - **TASK-001**: Update mech-storage Service Configuration ✅
   - Started: 2025-10-14 16:10 UTC
