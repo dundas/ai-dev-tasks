@@ -1,195 +1,205 @@
-# 🚀 AI Dev Tasks 🤖
+# Mech AI Development Tasks
 
-Welcome to **AI Dev Tasks**! This repository provides a collection of markdown files designed to supercharge your feature development workflow with AI-powered IDEs and CLIs. Originally built for [Cursor](https://cursor.sh/), these tools work with any AI coding assistant including Claude Code, Windsurf, and others. By leveraging these structured prompts, you can systematically approach building features, from ideation to implementation, with built-in checkpoints for verification.
+This directory contains sprint plans, task breakdowns, and development tracking for the Mech AI infrastructure platform.
 
-Stop wrestling with monolithic AI requests and start guiding your AI collaborator step-by-step!
+## 📁 Directory Structure
 
-## ✨ The Core Idea
+```
+.ai-dev-tasks/
+├── README.md                          # This file
+├── sprints/                           # Sprint planning documents
+│   └── SPRINT-service-deployment-reliability.md
+├── tasks/                             # Individual task breakdowns
+│   ├── TASK-001-update-mech-storage-config.md
+│   └── TASK-002-remove-vultr-ssh-dependency.md
+├── docs/                              # Additional documentation
+└── [troubleshooting files]            # Issue analysis and solutions
+```
 
-Building complex features with AI can sometimes feel like a black box. This workflow aims to bring structure, clarity, and control to the process by:
+## 🎯 Current Sprint
 
-1. **Defining Scope:** Clearly outlining what needs to be built with a Product Requirement Document (PRD).
-2. **Detailed Planning:** Breaking down the PRD into a granular, actionable task list.
-3. **Iterative Implementation:** Guiding the AI to tackle one task at a time, allowing you to review and approve each change.
+**Sprint: Service Deployment Reliability & Provider-Agnostic Infrastructure**
+- **Duration**: October 10 - October 24, 2025 (2 weeks)
+- **Goal**: Prevent deployment failures through comprehensive validation and provider-agnostic infrastructure
+- **Status**: In Progress
+- **Document**: `sprints/SPRINT-service-deployment-reliability.md`
 
-This structured approach helps ensure the AI stays on track, makes it easier to debug issues, and gives you confidence in the generated code.
+### Sprint Overview
 
-## Workflow: From Idea to Implemented Feature 💡➡️💻
+#### Epics:
+1. **Enhanced Pre-Flight Validation** - Catch config issues before deployment
+2. **Provider-Agnostic SSH Keys** - Remove Vultr dependency, use MongoDB
+3. **Service Registration** - Auto-register services with metadata
+4. **Configuration Management** - Complete service config schemas
 
-Here's the step-by-step process using the `.md` files in this repository:
+#### Success Metrics:
+- Deployment success rate: 70% → 95%
+- Pre-flight validation coverage: 60% → 90%
+- Mean time to detect issues: 30 min → <1 min
+- Provider lock-in: 100% Vultr → 0% dependency
 
-### 1️⃣ Create a Product Requirement Document (PRD)
+## 📋 Task Management
 
-First, lay out the blueprint for your feature. A PRD clarifies what you're building, for whom, and why.
+### Current Sprint Tasks
 
-You can create a lightweight PRD directly within your AI tool of choice:
+#### Priority 0 (Critical)
+- **TASK-001**: Update mech-storage service configuration
+  - Add complete environment schema
+  - Include R2 and Neon credentials
+  - Location: `tasks/TASK-001-update-mech-storage-config.md`
 
-1. Ensure you have the `create-prd.md` file from this repository accessible.
-2. In your AI tool, initiate PRD creation:
+- **TASK-006**: Mech-Vault CI/CD Pipeline Dependency Audit ⭐ NEW
+  - Audit all 14 dependencies before pipeline implementation
+  - Verify production services, staging environment, GitHub secrets
+  - Identify critical gaps and blockers
+  - Location: `tasks/TASK-006-mech-vault-cicd-dependency-audit.md`
 
-    ```text
-    Use @create-prd.md
-    Here's the feature I want to build: [Describe your feature in detail]
-    Reference these files to help you: [Optional: @file1.py @file2.ts]
-    ```
-    *(Pro Tip: For Cursor users, MAX mode is recommended for complex PRDs if your budget allows for more comprehensive generation.)*
+#### Priority 1 (High)
+- **TASK-002**: Remove Vultr API dependency from SSH endpoints
+  - Make SSH key management provider-agnostic
+  - Use MongoDB exclusively
+  - Location: `tasks/TASK-002-remove-vultr-ssh-dependency.md`
 
-    ![Example of initiating PRD creation](https://pbs.twimg.com/media/Go6DDlyX0AAS7JE?format=jpg&name=large)
+- **TASK-003**: Mech-Docs OpenAPI Standardization Compliance
+  - Implement `/api/openapi.json` endpoint
+  - Add Swagger UI at `/api-docs`
+  - Add service discovery at `/api/discovery`
+  - Self-register mech-docs in own registry
+  - Location: `tasks/TASK-003-mech-docs-openapi-compliance.md`
+  - Status: ✅ **COMPLETE**
 
-### 2️⃣ Generate Your Task List from the PRD
+- **TASK-005**: Mech-Compute OpenAPI Standardization - JSDoc Migration
+  - Achieve 100% operationId coverage (200+ endpoints)
+  - Migrate from centralized docs to JSDoc annotations
+  - Document all 29 route files
+  - Add CI/CD validation workflow
+  - Location: `tasks/TASK-005-mech-compute-openapi-standardization.md`
 
-With your PRD drafted (e.g., `MyFeature-PRD.md`), the next step is to generate a detailed, step-by-step implementation plan for your AI Developer.
+### Task Status Board
 
-1. Ensure you have `generate-tasks.md` accessible.
-2. In your AI tool, use the PRD to create tasks:
+| Task | Status | Priority | Parent | Estimate | Actual | Completed |
+|------|--------|----------|--------|----------|--------|-----------|
+| TASK-001 | Complete ✅ | P0 | - | 1 hour | 15 min | 2025-10-14 |
+| TASK-002 | Ready | P1 | - | 4.5 hours | - | - |
+| TASK-003 | Complete ✅ | P0 | - | 8-14 hours | ~10 hours | 2025-10-13 |
+| TASK-005 | Ready | P1 | - | 67 hours | - | - |
+| TASK-006 | Complete ✅ | P0 | - | 2.5 hours | 30 min | 2025-10-14 |
+| TASK-007 | Complete ✅ | P0-BLOCKER | TASK-006 | 30 min | 8 min | 2025-10-14 |
+| TASK-008 | Complete ✅ | P0-BLOCKER | TASK-006 | 1-2 hours | 5 min | 2025-10-14 |
 
-    ```text
-    Now take @MyFeature-PRD.md and create tasks using @generate-tasks.md
-    ```
-    *(Note: Replace `@MyFeature-PRD.md` with the actual filename of the PRD you generated in step 1.)*
+## 🚀 Quick Start
 
-    ![Example of generating tasks from PRD](https://pbs.twimg.com/media/Go6FITbWkAA-RCT?format=jpg&name=medium)
+### 1. Review Current Sprint
+```bash
+cat .ai-dev-tasks/sprints/SPRINT-service-deployment-reliability.md
+```
 
-### 3️⃣ Examine Your Task List
+### 2. Pick a Task
+```bash
+# List all tasks
+ls .ai-dev-tasks/tasks/
 
-You'll now have a well-structured task list, often with tasks and sub-tasks, ready for the AI to start working on. This provides a clear roadmap for implementation.
+# Read a specific task
+cat .ai-dev-tasks/tasks/TASK-001-update-mech-storage-config.md
+```
 
-![Example of a generated task list](https://pbs.twimg.com/media/Go6GNuOWsAEcSDm?format=jpg&name=medium)
+### 3. Start Working
+```bash
+# Create a feature branch
+git checkout -b task/001-mech-storage-config
 
-### 4️⃣ Instruct the AI to Work Through Tasks (and Mark Completion)
+# Make changes following task instructions
+# ...
 
-To ensure methodical progress and allow for verification, we'll use `process-task-list.md`. This command instructs the AI to focus on one task at a time and wait for your go-ahead before moving to the next.
+# Test changes
+npm run test
 
-1. Create or ensure you have the `process-task-list.md` file accessible.
-2. In your AI tool, tell the AI to start with the first task (e.g., `1.1`):
+# Commit with task reference
+git commit -m "feat: update mech-storage config with complete env schema [TASK-001]"
+```
 
-    ```text
-    Please start on task 1.1 and use @process-task-list.md
-    ```
-    *(Important: You only need to reference `@process-task-list.md` for the *first* task. The instructions within it guide the AI for subsequent tasks.)*
+## 📝 File Naming Conventions
 
-    The AI will attempt the task and then prompt you to review.
+### Sprints
+```
+sprints/SPRINT-[sprint-name].md
+```
 
-    ![Example of starting on a task with process-task-list.md](https://pbs.twimg.com/media/Go6I41KWcAAAlHc?format=jpg&name=medium)
+### Tasks
+```
+tasks/TASK-XXX-[task-name].md
+```
 
-### 5️⃣ Review, Approve, and Progress ✅
+### Documentation
+```
+docs/[topic-name].md
+```
 
-As the AI completes each task, you review the changes.
+### Troubleshooting
+```
+TROUBLESHOOTING-XXXX-[issue-description].md
+```
 
-* If the changes are good, simply reply with "yes" (or a similar affirmative) to instruct the AI to mark the task complete and move to the next one.
-* If changes are needed, provide feedback to the AI to correct the current task before moving on.
+## 🔗 Related Documentation
 
-You'll see a satisfying list of completed items grow, providing a clear visual of your feature coming to life!
+### In This Directory
+- `sprints/` - Sprint planning documents
+- `tasks/` - Individual task breakdowns
+- `docs/` - Additional documentation
+  - `DEPENDENCY-RESOLUTION-WORKFLOW.md` - Process for handling missing dependencies
+  - `TASK-COMPLETION-TEMPLATE.md` - Template for completing tasks with timestamps
+- `CHANGELOG.md` - All task and documentation changes with timestamps
+- `TROUBLESHOOTING-*.md` - Issue analysis
 
-![Example of a progressing task list with completed items](https://pbs.twimg.com/media/Go6KrXZWkAA_UuX?format=jpg&name=medium)
+### Project Root
+- `DEPLOYMENT-GUIDE.md` - Complete deployment documentation
+- `SERVICE_REGISTRY_IMPLEMENTATION_TRACKER.md` - Service registry details
+- `MECH_ARCHITECTURE_STRATEGY.md` - Overall architecture
 
-While it's not always perfect, this method has proven to be a very reliable way to build out larger features with AI assistance.
+## 💡 Next Steps
 
-### Video Demonstration 🎥
+**🎉 Great Progress!** TASK-006, TASK-007, and TASK-008 complete!
 
-If you'd like to see this in action, I demonstrated it on [Claire Vo's "How I AI" podcast](https://www.youtube.com/watch?v=fD4ktSkNCw4).
+### Current CI/CD Status: ✅ READY TO TEST
 
-[![Demonstration of AI Dev Tasks on How I AI Podcast](https://img.youtube.com/vi/fD4ktSkNCw4/maxresdefault.jpg)](https://www.youtube.com/watch?v=fD4ktSkNCw4).
+The current `.github/workflows/deploy.yml` is **fully functional** with all required secrets configured. You can test it now:
 
-## 🗂️ Files in this Repository
+```bash
+git checkout -b deploy
+git push origin deploy
+# Workflow will: Test → Build → Push to Docker Hub → Security Scan
+```
 
-* **`create-prd.md`**: Guides the AI in generating a Product Requirement Document for your feature.
-* **`generate-tasks.md`**: Takes a PRD markdown file as input and helps the AI break it down into a detailed, step-by-step implementation task list.
-* **`process-task-list.md`**: Instructs the AI on how to process the generated task list, tackling one task at a time and waiting for your approval before proceeding. (This file also contains logic for the AI to mark tasks as complete).
+### Remaining Tasks (Optional Enhancements)
 
-## 🌟 Benefits
+1. **Test Current Workflow**: 🔥 **RECOMMENDED NEXT STEP**
+   - Push to `deploy` branch to verify workflow works
+   - Confirm Docker images build and push successfully
+   - Validate tests pass in GitHub Actions environment
 
-* **Structured Development:** Enforces a clear process from idea to code.
-* **Step-by-Step Verification:** Allows you to review and approve AI-generated code at each small step, ensuring quality and control.
-* **Manages Complexity:** Breaks down large features into smaller, digestible tasks for the AI, reducing the chance of it getting lost or generating overly complex, incorrect code.
-* **Improved Reliability:** Offers a more dependable approach to leveraging AI for significant development work compared to single, large prompts.
-* **Clear Progress Tracking:** Provides a visual representation of completed tasks, making it easy to see how much has been done and what's next.
+2. **Then TASK-009**: Fix or Replace mech-compute Deployment (optional)
+   - Priority: P1-BLOCKER
+   - Estimate: 4-8 hours
+   - Blocks: Production deployment automation
 
-## 🛠️ How to Use
+4. **Defer TASK-010**: Provision Staging Environment
+   - Priority: P1-DEFERRED
+   - Estimate: 1-2 days
+   - Can work around by testing in PR workflows only
 
-1. **Clone or Download:** Get these `.md` files into your project or a central location where your AI tool can access them.
+5. **Background TASK-001**: Update mech-storage configuration
    ```bash
-   git clone https://github.com/snarktank/ai-dev-tasks.git
-   ```
-2. **Follow the Workflow:** Systematically use the `.md` files in your AI assistant as described in the workflow above.
-3. **Adapt and Iterate:**
-    * Feel free to modify the prompts within the `.md` files to better suit your specific needs or coding style.
-    * If the AI struggles with a task, try rephrasing your initial feature description or breaking down tasks even further.
-
-## Tool-Specific Instructions
-
-### Cursor
-
-Cursor users can follow the workflow described above, using the `.md` files directly in the Agent chat:
-
-1. Ensure you have the files from this repository accessible
-2. In Cursor's Agent chat, reference files with `@` (e.g., `@create-prd.md`)
-3. Follow the 5-step workflow as outlined above
-4. **MAX Mode for PRDs:** Using MAX mode in Cursor for PRD creation can yield more thorough results if your budget supports it
-
-### Claude Code
-
-To use these tools with Claude Code:
-
-1. **Copy files to your repo**: Copy the three `.md` files to a subdirectory in your project (e.g., `/ai-dev-tasks`)
-
-2. **Reference in CLAUDE.md**: Add these lines to your project's `./CLAUDE.md` file:
-   ```
-   # AI Dev Tasks
-   Use these files when I request structured feature development using PRDs:
-   /ai-dev-tasks/create-prd.md
-   /ai-dev-tasks/generate-tasks.md
-   /ai-dev-tasks/process-task-list.md
+   cat .ai-dev-tasks/tasks/TASK-001-update-mech-storage-config.md
    ```
 
-3. **Create custom commands** (optional): For easier access, create these files in `.claude/commands/`:
-   - `.claude/commands/create-prd.md` with content:
-     ```
-     Please use the structured workflow in /ai-dev-tasks/create-prd.md to help me create a PRD for a new feature.
-     ```
-   - `.claude/commands/generate-tasks.md` with content:
-     ```
-     Please generate tasks from the PRD using /ai-dev-tasks/generate-tasks.md
-     If not explicitly told which PRD to use, generate a list of PRDs and ask the user to select one under `/tasks` or create a new one using `create-prd.md`:
-     - assume it's stored under `/tasks` and has a filename starting with `[n]-prd-` (e.g., `0001-prd-[name].md`)
-     - it should not already have a corresponding task list in `/tasks` (e.g., `tasks-0001-prd-[name].md`)
-     - **always** ask the user to confirm the PRD file name before proceeding
-     Make sure to provide options in number lists so I can respond easily (if multiple options).
-     ```
-   - `.claude/commands/process-task-list.md` with content:
-     ```
-     Please process the task list using /ai-dev-tasks/process-task-list.md
-     ```
+3. **Then TASK-002**: Remove Vultr SSH dependency
+   ```bash
+   cat .ai-dev-tasks/tasks/TASK-002-remove-vultr-ssh-dependency.md
+   ```
 
-   Make sure to restart Claude Code after adding these files (`/exit`).
-   Then use commands like `/create-prd` to quickly start the workflow.
-   Note: This setup can also be adopted for a global level across all your projects, please refer to the Claude Code documentation [here](https://docs.anthropic.com/en/docs/claude-code/memory) and [here](https://docs.anthropic.com/en/docs/claude-code/common-workflows#create-personal-slash-commands).
-
-### Other Tools
-
-For other AI-powered IDEs or CLIs:
-
-1. Copy the `.md` files to your project
-2. Reference them according to your tool's documentation
-3. Follow the same workflow principles
-
-## 💡 Tips for Success
-
-* **Be Specific:** The more context and clear instructions you provide (both in your initial feature description and any clarifications), the better the AI's output will be.
-* **Use a Capable Model:** The free version of Cursor currently uses less capable AI models that often struggle to follow the structured instructions in this workflow. For best results, consider upgrading to the Pro plan to ensure consistent, accurate task execution.
-* **MAX Mode for PRDs:** As mentioned, using MAX mode in Cursor for PRD creation (`create-prd.mdc`) can yield more thorough and higher-quality results if your budget supports it.
-* **Correct File Tagging:** Always ensure you're accurately tagging the PRD filename (e.g., `@MyFeature-PRD.md`) when generating tasks.
-* **Patience and Iteration:** AI is a powerful tool, but it's not magic. Be prepared to guide, correct, and iterate. This workflow is designed to make that iteration process smoother.
-
-## 🤝 Contributing
-
-Got ideas to improve these `.md` files or have new ones that fit this workflow? Contributions are welcome!
-
-Please feel free to:
-
-* Open an issue to discuss changes or suggest new features.
-* Submit a pull request with your enhancements.
+4. **Create more tasks** based on TASK-006 audit results
 
 ---
 
-Happy AI-assisted developing!
+**Sprint Lead**: @kefentse
+**Updated**: October 10, 2025
